@@ -1,0 +1,18 @@
+name: Build LTIconSwap dylib
+# Dat o .github/workflows/build-icon.yml va them tweak/libtool-icon/icon.png vao repo.
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build dylib
+        run: bash tweak/libtool-icon/build.sh
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: LTIconSwap-dylib
+          path: tweak/libtool-icon/LTIconSwap.dylib
+          retention-days: 7
